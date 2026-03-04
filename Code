@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Unlimited 2^n</title>
+  <style>
+    body {
+      background: black;
+      color: red;
+      font-family: monospace;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      padding: 20px;
+    }
+    #value {
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>2^n Every Millisecond</h1>
+<h3 id="exp">Exponent: 0</h3>
+<div id="value">1</div>
+<br>
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+
+<script>
+let value = 1n;
+let exponent = 0;
+let interval;
+let running = false;
+
+function start() {
+    if (running) return;
+    running = true;
+
+    interval = setInterval(() => {
+        value *= 2n;   // true doubling
+        exponent++;
+
+        document.getElementById("exp").textContent = "Exponent: " + exponent;
+        document.getElementById("value").textContent = value.toString();
+    }, 1);
+}
+
+function stop() {
+    clearInterval(interval);
+    running = false;
+}
+</script>
+
+</body>
+</html>
